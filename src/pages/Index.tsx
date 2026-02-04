@@ -52,12 +52,28 @@ const Index = () => {
         fetchTasks();
     }
 
+    const handleLogout = async () => {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            alert(`Error al cerrar sesion ${error.message}`)
+            return;
+        }
+    }
+
     useEffect(() => {
         fetchTasks();
     }, []);
 
     return (
         <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col items-center py-10 px-4">
+            <div className="flex justify-end">
+                <button
+                    onClick={handleLogout}
+                    className="bg-[#1a1a1a] hover:bg-[#252525] text-white px-8 py-2 rounded border border-gray-700 transition-colors">
+                    Logout
+                </button>
+            </div>
             <h1 className="text-3xl font-bold mb-8 text-gray-200">Task Manager CRUD</h1>
 
             <form onSubmit={handlAddTask} className="w-full max-w-2xl space-y-4 mb-8">
