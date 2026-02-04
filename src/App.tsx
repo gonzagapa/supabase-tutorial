@@ -1,9 +1,17 @@
+
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login";
+import Index from "./pages/Index";
+
 function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
-      <h1 className="text-4xl font-bold">React 19 + TailwindCSS</h1>
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route index element={<Index />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
